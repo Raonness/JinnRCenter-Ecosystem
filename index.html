@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com; connect-src https://www.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com; style-src 'unsafe-inline' https://accounts.google.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Vault</title>
+<style>
+:root{--bg:#fff;--fg:#1c1c1e;--card:#f2f2f7;--ac:#4f8cff}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--card:#1e1e22}}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+#root{max-width:560px;margin:auto;padding:12px}
+input,select,button,dialog{font:inherit;color:inherit}
+input,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid #8884;border-radius:8px;background:var(--card)}
+button{padding:9px 12px;border:0;border-radius:8px;background:var(--card);cursor:pointer}
+button.on,.go{background:var(--ac);color:#fff}
+.card{margin-top:15vh;padding:20px;background:var(--card);border-radius:14px}.card button{width:100%;margin-top:8px}
+.bar,.row,.foot{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.bar button{flex:1}
+.item{display:flex;align-items:center;gap:6px;padding:10px;margin:6px 0;background:var(--card);border-radius:10px}
+.item div{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.item small{display:block;opacity:.6}
+.msg{color:#e55;min-height:1.2em}label{display:block;font-size:14px;opacity:.9}
+dialog{border:0;border-radius:14px;background:var(--bg);width:min(92vw,420px)}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:20px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="app.js"></script>
+</body>
+</html>
