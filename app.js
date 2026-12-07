@@ -10,7 +10,7 @@ const rnd = n => crypto.getRandomValues(new Uint8Array(n));
 const h = (t, p, ...k) => {
   if (p == null || typeof p !== 'object' || p instanceof Node) { k.unshift(p); p = {}; }
   const e = document.createElement(t);
-  for (const [a, v] of Object.entries(p)) a.startsWith('on') ? e.addEventListener(a.slice(2), v) : a === 'class' ? e.className = v : e[a] = v;
+  for (const [a, v] of Object.entries(p)) a.startsWith('on') ? e.addEventListener(a.slice(2), v) : a === 'class' ? e.className = v : a.startsWith('aria-') || a.startsWith('data-') ? e.setAttribute(a, v) : e[a] = v;
   e.append(...k.flat().filter(x => x != null)); return e;
 };
 let S = null, T = 'accounts', Q = '', tok = null, fileId = localStorage.getItem('fid'), idleT, clipT;
