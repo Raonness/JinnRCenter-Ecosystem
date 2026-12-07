@@ -109,11 +109,11 @@ async function sync() {
 }
 
 /* ---------- UI ---------- */
-function toast(m) { $('#toast')?.remove(); const t = h('div', { id: 'toast' }, m); document.body.append(t); setTimeout(() => t.remove(), 3000); }
+function toast(m) { $('#toast')?.remove(); const t = h('div', { id: 'toast', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' }, m); document.body.append(t); setTimeout(() => t.remove(), 3000); }
 function lockScreen() {
   const has = !!localStorage.getItem(LS), root = $('#root'); root.replaceChildren();
-  const pw = h('input', { type: 'password', autocomplete: 'off', placeholder: has ? 'Master Password หรือ Recovery Key' : 'ตั้ง Master Password (12 ตัวขึ้นไป)' });
-  const pw2 = h('input', { type: 'password', autocomplete: 'off', placeholder: 'ยืนยัน Master Password' });
+  const pw = h('input', { type: 'password', autocomplete: 'off', 'aria-label': has ? 'Master Password หรือ Recovery Key' : 'ตั้ง Master Password', placeholder: has ? 'Master Password หรือ Recovery Key' : 'ตั้ง Master Password (12 ตัวขึ้นไป)' });
+  const pw2 = h('input', { type: 'password', autocomplete: 'off', 'aria-label': 'ยืนยัน Master Password', placeholder: 'ยืนยัน Master Password' });
   const msg = h('p', { class: 'msg' });
   const run = async () => {
     msg.textContent = 'กำลังประมวลผล…';
@@ -154,7 +154,7 @@ function edit(kind, item) {
         if (isL && o.from === o.to) return toast('เลือกคนละรายการ');
         if (!item) S.data[kind].push(o); d.close(); await save(); render();
       } }, 'บันทึก'))));
-  document.body.append(d); d.addEventListener('close', () => d.remove()); d.showModal();
+  document.body.append(d); d.addEventListener('close', () => d.remove()); d.showModal(); d.querySelector('input, select, button')?.focus();
 }
 async function del(kind, it) {
   let m = 'ลบรายการนี้?';
