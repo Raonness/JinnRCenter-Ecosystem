@@ -1,6 +1,6 @@
 'use strict';
 // ใส่ Client ID จาก Google Cloud Console (ไม่ต้องใช้ Client Secret)
-const CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+const CLIENT_ID = '55990827222-i4jo79ln17uc5ge34fkcg7882i7gdm5l.apps.googleusercontent.com';
 const ITER = 600000, LS = 'vault.enc', IDLE_MS = 180000, HIDDEN_MS = 60000;
 const $ = s => document.querySelector(s);
 const enc = new TextEncoder(), dec = new TextDecoder();
